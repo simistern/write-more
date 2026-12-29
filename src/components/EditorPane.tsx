@@ -111,7 +111,9 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
           </span>
         </div>
         <div className="statusbar-group">
-          <span title={vaultDir}>{vaultDir}</span>
+          <span title={vaultDir}>
+            {vaultDir ? vaultDir.split(/[\\/]/).filter(Boolean).pop() : ""}
+          </span>
         </div>
       </footer>
     </main>
