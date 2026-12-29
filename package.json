@@ -9,6 +9,8 @@
     "build": "vite build && tsc -p tsconfig.node.json",
     "start": "npm run build && electron dist-electron/electron/main.js",
     "pack:mac": "npm run build && electron-builder --mac",
+    "pack:mac:zip": "npm run build && electron-builder --mac zip --arm64 --x64",
+    "install:mac": "npm run build && electron-builder --mac dir && rm -rf \"/Applications/Write More.app\" && cp -R release/mac*/\"Write More.app\" \"/Applications/Write More.app\" && open \"/Applications/Write More.app\"",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
     "test": "tsx --test server/vault.test.ts"
   },
@@ -39,14 +41,52 @@
   "build": {
     "appId": "com.simistern.writemore",
     "productName": "Write More",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
+      "build/icon.png",
       "package.json"
     ],
     "mac": {
+      "icon": "build/icon.icns",
       "category": "public.app-category.productivity",
-      "target": ["dmg", "zip"]
+      "darkModeSupport": true,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Write More",
+      "backgroundColor": "#1e1e1e",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     }
   }
 }

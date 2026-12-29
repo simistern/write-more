@@ -69,6 +69,7 @@ declare global {
       platform: string;
       openExternal: (url: string) => Promise<void>;
       pickVaultFolder: () => Promise<string | null>;
+      onMenuAction?: (callback: (action: string) => void) => () => void;
     };
   }
 }

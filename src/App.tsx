@@ -289,7 +289,7 @@ export default function App() {
     }
   };
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts + native macOS menu events
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey;
@@ -303,10 +303,27 @@ export default function App() {
       } else if (e.key.toLowerCase() === "n") {
         e.preventDefault();
         void handleCreateDoc();
+      } else if (e.key === ",") {
+        e.preventDefault();
+        setSettingsOpen(true);
+      } else if (e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        setReadingView((v) => !v);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const unsubscribeMenu = window.writeMoreDesktop?.onMenuAction?.((action) => {
+      if (action === "open-settings") setSettingsOpen(true);
+      else if (action === "new-doc") void handleCreateDoc();
+      else if (action === "save-doc") void flushSave();
+      else if (action === "toggle-left") setLeftOpen((v) => !v);
+      else if (action === "toggle-right") setRightOpen((v) => !v);
+      else if (action === "toggle-preview") setReadingView((v) => !v);
+    });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      unsubscribeMenu?.();
+    };
   }, [flushSave, handleCreateDoc]);
 
   const insertMarkdownAtCursor = (snippet: string) => {
