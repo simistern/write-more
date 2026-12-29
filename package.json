@@ -1,0 +1,52 @@
+{
+  "name": "write-more",
+  "version": "0.1.0",
+  "description": "Obsidian-style desktop writing app with live citations and writing structure hints",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"tsx watch server/cli.ts\" \"vite\"",
+    "dev:electron": "concurrently -k -n web,electron -c magenta,green \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.node.json && NODE_ENV=development electron dist-electron/electron/main.js\"",
+    "build": "vite build && tsc -p tsconfig.node.json",
+    "start": "npm run build && electron dist-electron/electron/main.js",
+    "pack:mac": "npm run build && electron-builder --mac",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "tsx --test server/vault.test.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "lucide-react": "^0.469.0",
+    "marked": "^15.0.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.simistern.writemore",
+    "productName": "Write More",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"]
+    }
+  }
+}
