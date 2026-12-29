@@ -8,8 +8,8 @@
     "dev:electron": "concurrently -k -n web,electron -c magenta,green \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.node.json && NODE_ENV=development electron dist-electron/electron/main.js\"",
     "build": "vite build && tsc -p tsconfig.node.json",
     "start": "npm run build && electron dist-electron/electron/main.js",
-    "pack:mac": "npm run build && electron-builder --mac",
-    "pack:mac:zip": "npm run build && electron-builder --mac zip --arm64 --x64",
+    "pack:mac": "npm run build && electron-builder --mac --publish never",
+    "pack:mac:zip": "npm run build && electron-builder --mac zip --arm64 --x64 --publish never",
     "install:mac": "npm run build && electron-builder --mac dir && rm -rf \"/Applications/Write More.app\" && cp -R release/mac*/\"Write More.app\" \"/Applications/Write More.app\" && open \"/Applications/Write More.app\"",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
     "test": "tsx --test server/vault.test.ts"
